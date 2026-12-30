@@ -51,9 +51,10 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 <section id="scores" class="view hidden"><div class="panel"><h2>Tuesday Night Scorekeeping</h2><p class="muted">Enter each game's final score. The matchup winner is the team that wins at least two of the three games.</p><div class="row"><label for="scoreWeek">Week</label><select id="scoreWeek" onchange="renderScores()"></select></div><div id="scoreMatches"></div></div></section>
 <section id="standings" class="view hidden"><div class="panel"><div class="between"><div><h2>League Standings</h2><div class="muted">Calculated from completed matchup results.</div></div><button class="secondary" onclick="exportCSV()">Export standings CSV</button></div><div style="overflow:auto"><table><thead><tr><th>#</th><th>Team</th><th class="num">Pts</th><th class="num">Match W-L</th><th class="num">Games W-L</th><th class="num">PF</th><th class="num">PA</th><th class="num">Diff</th></tr></thead><tbody id="standingsBody"></tbody></table></div><p class="small">Standings sort by league points, game wins, head-to-head result, then point differential. In a multi-team tie where head-to-head cannot resolve the tie cleanly, point differential is used.</p></div></section>
 <section id="playoffs" class="view hidden"><div class="panel"><h2>Week 13 — Double-Elimination Championship</h2><p class="muted">All ten teams qualify by default, seeded by final regular-season standings. The top six seeds receive first-round byes in the winners bracket.</p><div class="row"><button onclick="seedPlayoffs()">Seed from current standings</button><button class="secondary" onclick="clearPlayoffScores()">Clear playoff scores</button></div><div id="playoffArea"></div><div class="notice">The bracket workspace provides seed assignments and editable match results. For a formal event, verify the bracket progression and match order with the tournament director before play; this offline edition does not automatically advance teams through every losers-bracket dependency.</div></div></section>
-<section id="settings" class="view hidden"><div class="panel"><h2>League Settings</h2><div class="grid2"><div class="field"><label>League name</label><input id="leagueName" type="text" value="St. Louis VFW Cornhole"></div><div class="field"><label>Season name</label><input id="seasonName" type="text" value="Season 1"></div></div><div class="row" style="margin-top:12px"><button onclick="saveSettings()">Save settings</button><button class="secondary" onclick="exportBackup()">Export backup (JSON)</button><label class="button secondary" for="importFile">Import backup</label><input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importBackup(event)"></div><h3>Public league sharing</h3><p>A public league website needs hosting and a shared online database. This downloadable app is an administrator tool that runs locally; it does not create a public URL or sync scores to other phones.</p><div class="notice">Recommended launch path: host the app on a web host and connect a secure database with administrator login and public read-only access. Do not publish the local-only version as if it were a live shared league site.</div><h3>Data management</h3><div class="row"><button class="danger" onclick="clearAllData()">Clear all league data</button></div></div></section>
-<div class="footer">St. Louis VFW Cornhole · Powered by Cornhole Central · Local offline edition</div>
+<section id="settings" class="view hidden"><div class="panel"><h2>League Settings</h2><div class="grid2"><div class="field"><label>League name</label><input id="leagueName" type="text" value="St. Louis VFW Cornhole"></div><div class="field"><label>Season name</label><input id="seasonName" type="text" value="Season 1"></div></div><div class="row" style="margin-top:12px"><button onclick="saveSettings()">Save settings</button><button class="secondary" onclick="exportBackup()">Export backup (JSON)</button><label class="button secondary" for="importFile">Import backup</label><input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importBackup(event)"></div><h3>Website access</h3><div id="connectionStatus" class="notice">Connecting to the shared league database…</div><div id="adminAuth" class="panel" style="padding:12px"><h3>Administrator sign-in</h3><div class="grid2"><div class="field"><label>Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email"></div><div class="field"><label>Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password"></div></div><div class="row" style="margin-top:10px"><button onclick="adminSignIn()">Sign in</button><button class="secondary hidden" id="adminSignOut" onclick="adminSignOutNow()">Sign out</button></div></div><p class="small">Visitors can view the league. Only the approved league administrator can edit scores, teams, rosters, and settings.</p><h3>Data management</h3><div class="row"><button class="danger" onclick="clearAllData()">Clear all league data</button></div></div></section>
+<div class="footer">St. Louis VFW Cornhole · Powered by Cornhole Central · Public league website</div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const KEY='slvfw-cornhole-v1';
 const defaults=()=>({league:'St. Louis VFW Cornhole',season:'Season 1',teams:Array.from({length:10},(_,i)=>({name:`Team ${i+1}`,players:[]})),schedule:[],scores:{},playoffSeeds:[],playoffScores:{},published:false});
@@ -93,4 +94,94 @@ function clearAllData(){if(confirm('Permanently clear all saved teams, schedule 
 function renderAll(){document.title=data.league+' — League Manager';document.querySelector('header h1').textContent=data.league.toUpperCase();document.getElementById('seasonTitle').textContent=data.season+' — League Dashboard';document.getElementById('statTeams').textContent=data.teams.length;document.getElementById('leagueName').value=data.league;document.getElementById('seasonName').value=data.season;renderTeams();renderStandings();document.getElementById('checklist').innerHTML=`<p>✓ League identity configured</p><p>✓ Ten team slots created</p><p>${data.schedule.length?'✓':'○'} 12-week schedule generated</p><p>${Object.keys(data.scores).length?'✓':'○'} Score entry started</p><p>${data.playoffSeeds.length?'✓':'○'} Playoff seeds prepared</p>`}
 renderAll();fillWeekSelects();
 </script>
+<script>
+// Shared database connection. The publishable key is intended for browser use;
+// database row-level security is the actual write-access boundary.
+const SUPABASE_URL = 'https://rpgkwjcxnzxrxwrtuwju.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable__a6qPHy32EGPzy5T30sVKQ_d0JUnrDb';
+const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+let isLeagueAdmin = false;
+let remoteReady = false;
+let remoteWriteBusy = false;
+const localSave = save;
+function setConnection(message, good=false){const el=document.getElementById('connectionStatus'); if(el){el.textContent=message;el.className='notice'+(good?' success':'');}}
+function applyAccess(){
+  document.body.classList.toggle('readonly',!isLeagueAdmin);
+  document.querySelectorAll('#teamList input, #teamList button, #scoreMatches input, #settings input, #settings button:not(#adminSignOut), #schedule button, #playoffs button').forEach(el=>{el.disabled=!isLeagueAdmin;});
+  document.querySelectorAll('button[onclick]').forEach(el=>{if(!['adminSignIn()','adminSignOutNow()'].includes(el.getAttribute('onclick')) && !el.closest('#nav') && !el.closest('#adminAuth')) el.disabled=!isLeagueAdmin;});
+  document.getElementById('adminSignOut')?.classList.toggle('hidden',!isLeagueAdmin);
+  document.getElementById('adminAuth')?.classList.toggle('hidden',isLeagueAdmin);
+  const badge=document.querySelector('#dashboard .pill'); if(badge){badge.textContent=isLeagueAdmin?'ADMIN SIGNED IN':'PUBLIC VIEW';badge.className='pill '+(isLeagueAdmin?'success':'');}
+}
+async function adminSignIn(){
+ const email=document.getElementById('adminEmail').value.trim(), password=document.getElementById('adminPassword').value;
+ if(!email||!password){alert('Enter your administrator email and password.');return;}
+ const {error}=await sb.auth.signInWithPassword({email,password});
+ if(error){alert('Sign-in failed: '+error.message);return;}
+ await checkAdmin();
+}
+async function adminSignOutNow(){await sb.auth.signOut();isLeagueAdmin=false;applyAccess();setConnection('Signed out. The league is available in public read-only mode.',true);}
+async function checkAdmin(){
+ const {data:{user}}=await sb.auth.getUser();
+ if(!user){isLeagueAdmin=false;applyAccess();return;}
+ const {data,error}=await sb.rpc('is_league_admin');
+ isLeagueAdmin=!error && data===true;
+ applyAccess();
+ if(isLeagueAdmin)setConnection('Connected — administrator mode. Changes sync to everyone.',true);
+ else setConnection('Signed in, but this account is not an approved league administrator. Read-only access remains enabled.');
+}
+async function loadRemote(){
+ setConnection('Loading shared league data…');
+ try{
+  const [settingsR,teamsR,playersR,matchupsR,gamesR]=await Promise.all([
+   sb.from('league_settings').select('*'),sb.from('teams').select('*').order('team_number'),sb.from('players').select('*'),sb.from('matchups').select('*').order('week_number'),sb.from('games').select('*')
+  ]);
+  for(const r of [settingsR,teamsR,playersR,matchupsR,gamesR]) if(r.error) throw r.error;
+  const teamRows=teamsR.data||[];
+  if(teamRows.length){
+   const playersByTeam={}; (playersR.data||[]).forEach(p=>(playersByTeam[p.team_id]??=[]).push(p.player_name));
+   data.teams=teamRows.map(t=>({id:t.id,name:t.team_name,players:playersByTeam[t.id]||[]}));
+   const teamIndex={};teamRows.forEach((t,i)=>teamIndex[t.id]=i);
+   data.schedule=[];data.scores={};
+   const matchById={};
+   (matchupsR.data||[]).forEach(m=>{const item={id:m.id,a:teamIndex[m.team_one_id],b:teamIndex[m.team_two_id]};if(item.a===undefined||item.b===undefined)return;(data.schedule[m.week_number-1]??=[]).push(item);matchById[m.id]={...item,week:m.week_number};});
+   (gamesR.data||[]).forEach(g=>{const m=matchById[g.matchup_id];if(!m)return;data.scores[scoreKey(m.week,m.id,g.game_number-1)]={a:g.team_one_score??'',b:g.team_two_score??''};});
+   data.schedule=data.schedule.map(w=>w||[]);
+  }
+  if(settingsR.data?.[0]){data.league=settingsR.data[0].league_name||data.league;data.season=settingsR.data[0].season_name||data.season;}
+  localStorage.setItem(KEY,JSON.stringify(data));remoteReady=true;renderAll();fillWeekSelects();
+  setConnection('Connected — live shared league data loaded.',true);
+ }catch(e){setConnection('Database connection issue: '+e.message+' (Check the Supabase URL, key, and table policies.)');}
+ await checkAdmin();
+}
+async function persistRemote(){
+ if(!isLeagueAdmin||!remoteReady||remoteWriteBusy)return;
+ remoteWriteBusy=true;setConnection('Saving changes to the shared league…');
+ try{
+  // Clear child rows before parents, then recreate a consistent snapshot.
+  for(const table of ['games','matchups','players','teams','league_settings']){const {error}=await sb.from(table).delete().not('id','is',null);if(error)throw error;}
+  const settings={league_name:data.league,season_name:data.season};
+  const {error:se}=await sb.from('league_settings').insert(settings);if(se)throw se;
+  const teamRows=data.teams.map((t,i)=>({team_number:i+1,team_name:t.name}));
+  const {data:insertedTeams,error:te}=await sb.from('teams').insert(teamRows).select('id,team_number');if(te)throw te;
+  const teamIds=[];insertedTeams.forEach(t=>teamIds[t.team_number-1]=t.id);
+  const playerRows=[];data.teams.forEach((t,i)=>t.players.forEach(name=>playerRows.push({team_id:teamIds[i],player_name:name})));
+  if(playerRows.length){const {error}=await sb.from('players').insert(playerRows);if(error)throw error;}
+  const matchupRows=[];data.schedule.forEach((week,wi)=>(week||[]).forEach(m=>matchupRows.push({week_number:wi+1,team_one_id:teamIds[m.a],team_two_id:teamIds[m.b],_local_id:m.id})));
+  const {data:insertedMatches,error:me}=await sb.from('matchups').insert(matchupRows.map(({_local_id,...row})=>row)).select('id,week_number,team_one_id,team_two_id');if(me)throw me;
+  const lookup={};insertedMatches.forEach(m=>{const a=teamIds.indexOf(m.team_one_id),b=teamIds.indexOf(m.team_two_id);const local=(data.schedule[m.week_number-1]||[]).find(x=>x.a===a&&x.b===b);if(local)lookup[`${m.week_number}_${local.id}`]=m.id;});
+  const gameRows=[];for(const week of data.schedule)for(const m of (week||[])){const wk=data.schedule.indexOf(week)+1,mid=lookup[`${wk}_${m.id}`];if(!mid)continue;for(let g=0;g<3;g++){const sc=getGame(wk,m,g);if(sc.a!==''&&sc.b!=='')gameRows.push({matchup_id:mid,game_number:g+1,team_one_score:Number(sc.a),team_two_score:Number(sc.b)});}}
+  if(gameRows.length){const {error}=await sb.from('games').insert(gameRows);if(error)throw error;}
+  setConnection('Saved — everyone now sees the latest league updates.',true);
+ }catch(e){setConnection('Save failed: '+e.message+' Your local browser copy is retained.');}
+ finally{remoteWriteBusy=false;}
+}
+save=function(){localSave();if(isLeagueAdmin)persistRemote();};
+// Guard all edit entry points even if a visitor manually triggers a UI handler.
+const guarded=['renameTeam','editRoster','resetTeams','generateSchedule','setScore','saveSettings','seedPlayoffs','clearPlayoffScores','clearAllData','importBackup'];
+for(const name of guarded){const original=window[name];if(typeof original==='function')window[name]=function(...args){if(!isLeagueAdmin){alert('Only the league administrator can make changes.');return;}return original.apply(this,args);};}
+sb.auth.onAuthStateChange(()=>{setTimeout(checkAdmin,0);});
+loadRemote();
+</script>
+
 </body></html>
