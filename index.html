@@ -47,7 +47,41 @@ function scoreKey(w,id,g){return `${w}_${id}_${g}`}function getGame(w,m,g){retur
 function renderScores(){fillWeeks();const w=$('scoreWeek').value||'1';$('scoreMatches').innerHTML=weekData(w).map((m,i)=>{const games=[0,1,2].map(g=>{const s=getGame(w,m,g),a=s.a===''?'—':adjustedScore(m.a,s.a),b=s.b===''?'—':adjustedScore(m.b,s.b);return `<div class="game"><label>Game ${g+1}</label><div class="small">${esc(teamName(m.a))} (+${handicap(m.a)})</div><input type="number" min="0" value="${s.a}" ${isAdmin?'':'disabled'} onchange="setScore('${w}','${m.id}',${g},'a',this.value)"><div class="small">Adjusted: <b>${a}</b></div><div class="small" style="margin:5px 0">${esc(teamName(m.b))} (+${handicap(m.b)})</div><input type="number" min="0" value="${s.b}" ${isAdmin?'':'disabled'} onchange="setScore('${w}','${m.id}',${g},'b',this.value)"><div class="small">Adjusted: <b>${b}</b></div></div>`}).join('');const r=matchResult(w,m);return `<div class="match"><div class="matchhead"><b>${esc(teamName(m.a))} vs ${esc(teamName(m.b))}</b><span class="pill ${r.done?'success':''}">${r.done?`${r.aw}-${r.bw} games`:'Awaiting scores'}</span></div><div class="games">${games}</div></div>`}).join('')||'<p class="muted">Generate the schedule to begin.</p>'}
 function setScore(w,id,g,side,v){if(!isAdmin)return;const m=weekData(w).find(x=>x.id===id);if(!m)return;const s=getGame(w,m,g);s[side]=v===''?'':Math.max(0,Number(v));data.scores[scoreKey(w,id,g)]=s;save();$('scoreWeek').value=w;renderScores()}
 function matchResult(w,m){let aw=0,bw=0,complete=0;for(let g=0;g<3;g++){const s=getGame(w,m,g);if(s.a!==''&&s.b!==''&&adjustedScore(m.a,s.a)!==adjustedScore(m.b,s.b)){complete++;if(adjustedScore(m.a,s.a)>adjustedScore(m.b,s.b))aw++;else bw++;}}return{aw,bw,done:complete===3&&aw!==bw}}
-function stats(){const st=data.teams.map(t=>({id:t.id,name:t.name,pts:0,mw:0,ml:0,gw:0,gl:0,pf:0,pa:0,opp:{}}));for(let w=1;w<=data.schedule.length;w++)for(const m of weekData(w)){const A=st.find(x=>x.id===m.a),B=st.find(x=>x.id===m.b);if(!A||!B)continue;const r=matchResult(w,m);for(let g=0;g<3;g++){const s=getGame(w,m,g);if(s.a!==''&&s.b!==''&&adjustedScore(m.a,s.a)!==adjustedScore(m.b,s.b)){const a=adjustedScore(m.a,s.a),b=adjustedScore(m.b,s.b);A.pf+=a;A.pa+=b;B.pf+=b;B.pa+=a;if(a>b){A.gw++;B.gl++}else{B.gw++;A.gl++}}}if(r.done){if(r.aw>r.bw){A.pts+=2;A.mw++;B.ml++;A.opp[B.id]=1;B.opp[A.id]=-1}else{B.pts+=2;B.mw++;A.ml++;B.opp[A.id]=1;A.opp[B.id]=-1}}}return st.sort((a,b)=>b.pts-a.pts||b.gw-a.gw||((b.pf-b.pa)-(a.pf-a.pa))||a.name.localeCompare(b.name))}
+function stats(){
+ const st=data.teams.map(t=>({id:t.id,name:t.name,pts:0,mw:0,ml:0,gw:0,gl:0,pf:0,pa:0,h2h:{}}));
+ for(let w=1;w<=data.schedule.length;w++)for(const m of weekData(w)){
+  const A=st.find(x=>x.id===m.a),B=st.find(x=>x.id===m.b);if(!A||!B)continue;
+  const r=matchResult(w,m);
+  for(let g=0;g<3;g++){
+   const s=getGame(w,m,g);
+   if(s.a!==''&&s.b!==''&&adjustedScore(m.a,s.a)!==adjustedScore(m.b,s.b)){
+    const a=adjustedScore(m.a,s.a),b=adjustedScore(m.b,s.b);A.pf+=a;A.pa+=b;B.pf+=b;B.pa+=a;
+    if(a>b){A.gw++;B.gl++;}else{B.gw++;A.gl++;}
+   }
+  }
+  if(r.done){
+   if(r.aw>r.bw){A.pts+=2;A.mw++;B.ml++;A.h2h[B.id]=(A.h2h[B.id]||0)+1;}
+   else{B.pts+=2;B.mw++;A.ml++;B.h2h[A.id]=(B.h2h[A.id]||0)+1;}
+  }
+ }
+ // Apply league points and individual game wins first. For teams still tied,
+ // compare their matchup wins against the other teams in that tied group.
+ const primary=(a,b)=>b.pts-a.pts||b.gw-a.gw;
+ st.sort(primary);
+ const collator=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'});
+ for(let i=0;i<st.length;){
+  let j=i+1;while(j<st.length&&primary(st[i],st[j])===0)j++;
+  const tied=st.slice(i,j);
+  if(tied.length>1){
+   const ids=new Set(tied.map(t=>t.id));
+   const h2hWins=t=>tied.reduce((sum,other)=>sum+(ids.has(other.id)?(t.h2h[other.id]||0):0),0);
+   tied.sort((a,b)=>h2hWins(b)-h2hWins(a)||((b.pf-b.pa)-(a.pf-a.pa))||collator.compare(a.name,b.name));
+   st.splice(i,tied.length,...tied);
+  }
+  i=j;
+ }
+ return st;
+}
 function renderStandings(){const rows=stats();$('standingsBody').innerHTML=rows.map((s,i)=>`<tr><td>${i+1}</td><td><b>${esc(s.name)}</b></td><td class="num"><b>${s.pts}</b></td><td class="num">${s.mw}-${s.ml}</td><td class="num">${s.gw}-${s.gl}</td><td class="num">${s.pf-s.pa>0?'+':''}${s.pf-s.pa}</td></tr>`).join('');$('topStandings').innerHTML=rows.slice(0,5).map((s,i)=>`<p><b>${i+1}. ${esc(s.name)}</b> <span class="muted">— ${s.pts} pts</span></p>`).join('')||'<p class="muted">Standings will appear when teams are added.</p>'}
 function renderAll(){document.title=data.league+' — League Manager';$('brandTitle').textContent=data.league.toUpperCase();$('seasonTitle').textContent=data.season+' — League Dashboard';$('statTeams').textContent=data.teams.length;$('leagueName').value=data.league;$('seasonName').value=data.season;renderTeams();renderStandings();fillWeeks();applyPermissions();}
 function saveSettings(){if(!isAdmin)return;data.league=$('leagueName').value.trim()||'St. Louis VFW Cornhole';data.season=$('seasonName').value.trim()||'Season 1';save()}
