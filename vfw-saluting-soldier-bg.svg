@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="A silhouetted service member saluting before a softly waving American flag">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071321"/>
+      <stop offset=".55" stop-color="#14283b"/>
+      <stop offset="1" stop-color="#050b13"/>
+    </linearGradient>
+    <linearGradient id="flag" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#aeb8c4" stop-opacity=".2"/>
+      <stop offset=".5" stop-color="#f2f3f5" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#77899c" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="uniform" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34485a"/>
+      <stop offset="1" stop-color="#101c29"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="72%" cy="38%" r="65%">
+      <stop offset="0" stop-color="#8298ad" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#8298ad" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
+    <clipPath id="flagClip"><path d="M980 120 C1120 90 1260 160 1400 125 S1680 85 1860 140 L1860 650 C1680 590 1540 680 1400 630 S1120 580 980 640Z"/></clipPath>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#night)"/>
+  <rect width="1920" height="1080" fill="url(#glow)"/>
+  <ellipse cx="1440" cy="430" rx="570" ry="420" fill="#9aabba" opacity=".08" filter="url(#soft)"/>
+  <!-- subdued flag -->
+  <g clip-path="url(#flagClip)" opacity=".8">
+    <path d="M950 130 H1900 V205 H950Z M950 280 H1900 V355 H950Z M950 430 H1900 V505 H950Z M950 580 H1900 V655 H950Z" fill="#9d3843" opacity=".52"/>
+    <path d="M950 205 H1900 V280 H950Z M950 355 H1900 V430 H950Z M950 505 H1900 V580 H950Z" fill="#e2e6eb" opacity=".52"/>
+    <path d="M980 120 H1285 V410 H980Z" fill="#263f60" opacity=".78"/>
+    <g fill="#e8edf3" opacity=".78">
+      <g id="stars"><path d="M0 -8 2.2 -2.5 8 -2.5 3.2 1 5 7 -0 3.5 -5 7 -3.2 1 -8 -2.5 -2.2 -2.5Z"/></g>
+      <use href="#stars" x="1015" y="155"/><use href="#stars" x="1070" y="155"/><use href="#stars" x="1125" y="155"/><use href="#stars" x="1180" y="155"/><use href="#stars" x="1235" y="155"/>
+      <use href="#stars" x="1042" y="205"/><use href="#stars" x="1097" y="205"/><use href="#stars" x="1152" y="205"/><use href="#stars" x="1207" y="205"/>
+      <use href="#stars" x="1015" y="255"/><use href="#stars" x="1070" y="255"/><use href="#stars" x="1125" y="255"/><use href="#stars" x="1180" y="255"/><use href="#stars" x="1235" y="255"/>
+      <use href="#stars" x="1042" y="305"/><use href="#stars" x="1097" y="305"/><use href="#stars" x="1152" y="305"/><use href="#stars" x="1207" y="305"/>
+      <use href="#stars" x="1015" y="355"/><use href="#stars" x="1070" y="355"/><use href="#stars" x="1125" y="355"/><use href="#stars" x="1180" y="355"/><use href="#stars" x="1235" y="355"/>
+    </g>
+  </g>
+  <path d="M980 120 C1120 90 1260 160 1400 125 S1680 85 1860 140" fill="none" stroke="#dbe3eb" stroke-opacity=".22" stroke-width="5"/>
+  <!-- distant horizon and understated light -->
+  <path d="M0 850 Q420 780 850 860 T1920 820 V1080 H0Z" fill="#03080e" opacity=".55"/>
+  <path d="M0 930 Q500 850 970 930 T1920 890" fill="none" stroke="#8799a9" stroke-opacity=".15" stroke-width="3"/>
+  <!-- saluting service member silhouette, positioned to the right -->
+  <g transform="translate(1230 250)">
+    <ellipse cx="300" cy="760" rx="300" ry="38" fill="#000" opacity=".4"/>
+    <!-- torso -->
+    <path d="M165 420 Q210 365 285 360 Q365 365 410 430 L455 790 L110 790Z" fill="url(#uniform)" stroke="#66798a" stroke-opacity=".28" stroke-width="5"/>
+    <path d="M210 400 L285 500 L360 400" fill="none" stroke="#8b9aaa" stroke-opacity=".25" stroke-width="8"/>
+    <path d="M180 490 L390 490 M165 560 L410 560" stroke="#718497" stroke-opacity=".2" stroke-width="5"/>
+    <!-- neck and head -->
+    <path d="M250 330 L250 390 Q285 425 320 390 L320 330Z" fill="#182635"/>
+    <path d="M220 185 Q285 125 350 185 L365 285 Q355 355 290 372 Q225 355 205 285Z" fill="#172431" stroke="#718394" stroke-opacity=".25" stroke-width="5"/>
+    <!-- helmet -->
+    <path d="M190 235 Q185 125 285 105 Q390 115 390 235 L365 255 Q300 230 220 260Z" fill="#26394b" stroke="#7b8b99" stroke-opacity=".35" stroke-width="6"/>
+    <path d="M185 235 Q290 210 395 235 L410 250 Q300 275 175 255Z" fill="#101b27"/>
+    <path d="M225 155 Q285 115 350 155" fill="none" stroke="#a8b4c0" stroke-opacity=".2" stroke-width="5"/>
+    <!-- raised arm and salute -->
+    <path d="M390 455 Q455 405 485 345 L545 255 Q565 230 590 250 Q610 270 590 295 L535 405 Q510 485 445 540 L390 560Z" fill="#1b2a39" stroke="#718394" stroke-opacity=".25" stroke-width="5"/>
+    <path d="M545 260 Q565 225 590 235 L650 260 Q665 270 652 287 L635 306 Q620 317 605 303 L565 286Z" fill="#25394a"/>
+    <path d="M610 260 Q650 230 695 235 L735 245 Q750 250 744 265 Q740 278 724 275 L685 270 L650 292Z" fill="#263a4b" stroke="#8293a2" stroke-opacity=".28" stroke-width="4"/>
+    <!-- opposite arm -->
+    <path d="M155 455 Q95 520 90 635 L75 780 L145 790 L205 610 L245 500Z" fill="#172635" stroke="#718394" stroke-opacity=".22" stroke-width="5"/>
+    <!-- subtle shoulder patch -->
+    <path d="M150 455 L205 470 L190 530 L135 515Z" fill="#8a9bab" opacity=".24"/>
+    <path d="M160 480 L185 488 L178 515 L153 508Z" fill="#b9c4cf" opacity=".3"/>
+    <!-- lower uniform -->
+    <path d="M130 770 L285 770 L275 1080 H95Z M300 770 L445 770 L490 1080 H300Z" fill="#111d29"/>
+    <path d="M95 840 H275 M305 840 H455" stroke="#6e8192" stroke-opacity=".18" stroke-width="6"/>
+  </g>
+  <!-- left-side dark negative space reserved for website content -->
+  <rect x="0" y="0" width="900" height="1080" fill="#06111d" opacity=".34"/>
+  <path d="M900 0 V1080" stroke="#9aabba" stroke-opacity=".08" stroke-width="2"/>
+  <rect width="1920" height="1080" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="36"/>
+</svg>
