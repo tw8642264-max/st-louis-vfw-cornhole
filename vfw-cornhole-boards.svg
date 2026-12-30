@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">VFW Cornhole Boards</title>
+<desc id="desc">Two patriotic cornhole boards with VFW lettering and red and blue bean bags.</desc>
+<defs>
+  <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071b3d"/><stop offset="1" stop-color="#123e78"/></linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#dce6f2"/></linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff5360"/><stop offset="1" stop-color="#a90f27"/></linearGradient>
+  <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#4da1ff"/><stop offset="1" stop-color="#073a83"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="18"/><feOffset dy="18"/><feComponentTransfer><feFuncA type="linear" slope=".42"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <pattern id="stars" width="110" height="95" patternUnits="userSpaceOnUse"><path d="M25 7l6 17 18 0-14 11 5 18-15-11-15 11 5-18L1 24h18z" fill="#fff" opacity=".9"/></pattern>
+</defs>
+<rect width="1600" height="900" fill="url(#navy)"/>
+<path d="M0 0h1600v900H0z" fill="none" stroke="#d9e5f3" stroke-width="12" opacity=".65"/>
+<path d="M0 0h530L0 300zM1600 0h-530l530 300zM0 900h530L0 600zM1600 900h-530l530-300z" fill="#bd1e35" opacity=".9"/>
+<path d="M0 0h430L0 245zM1600 0h-430l430 245zM0 900h430L0 655zM1600 900h-430l430-245z" fill="url(#stars)" opacity=".95"/>
+<text x="800" y="145" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="76" font-weight="900" letter-spacing="14" fill="#fff" stroke="#06152f" stroke-width="5" paint-order="stroke">VFW CORNHOLE</text>
+<text x="800" y="205" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="28" font-weight="700" letter-spacing="8" fill="#dce8f8">HONOR • SERVICE • CAMARADERIE</text>
+<!-- left board -->
+<g transform="translate(260 280) rotate(-10 280 260)" filter="url(#shadow)">
+ <path d="M50 100 Q50 65 85 65 H505 Q540 65 540 100 V515 Q540 550 505 550 H85 Q50 550 50 515Z" fill="#06152f" stroke="#fff" stroke-width="18"/>
+ <path d="M75 115 Q75 90 100 90 H490 Q515 90 515 115 V500 Q515 525 490 525 H100 Q75 525 75 500Z" fill="url(#wood)"/>
+ <path d="M75 115H515V255H75Z" fill="#123e78"/>
+ <path d="M75 115H515V255H75Z" fill="url(#stars)" opacity=".9"/>
+ <path d="M75 275H515V345H75Z" fill="#bd1e35"/><path d="M75 390H515V460H75Z" fill="#bd1e35"/>
+ <path d="M75 345H515V390H75Z" fill="#fff"/><path d="M75 460H515V525H75Z" fill="#fff"/>
+ <circle cx="295" cy="160" r="53" fill="#06152f" stroke="#dce6f2" stroke-width="12"/>
+ <text x="295" y="365" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="108" font-weight="900" fill="#071b3d" stroke="#fff" stroke-width="3" paint-order="stroke">VFW</text>
+</g>
+<!-- right board -->
+<g transform="translate(800 280) rotate(10 280 260)" filter="url(#shadow)">
+ <path d="M50 100 Q50 65 85 65 H505 Q540 65 540 100 V515 Q540 550 505 550 H85 Q50 550 50 515Z" fill="#06152f" stroke="#fff" stroke-width="18"/>
+ <path d="M75 115 Q75 90 100 90 H490 Q515 90 515 115 V500 Q515 525 490 525 H100 Q75 525 75 500Z" fill="url(#wood)"/>
+ <path d="M75 115H515V255H75Z" fill="#bd1e35"/>
+ <path d="M75 115H515V255H75Z" fill="url(#stars)" opacity=".9"/>
+ <path d="M75 275H515V345H75Z" fill="#123e78"/><path d="M75 390H515V460H75Z" fill="#123e78"/>
+ <path d="M75 345H515V390H75Z" fill="#fff"/><path d="M75 460H515V525H75Z" fill="#fff"/>
+ <circle cx="295" cy="160" r="53" fill="#06152f" stroke="#dce6f2" stroke-width="12"/>
+ <text x="295" y="365" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="108" font-weight="900" fill="#071b3d" stroke="#fff" stroke-width="3" paint-order="stroke">VFW</text>
+</g>
+<!-- bean bags -->
+<g filter="url(#shadow)">
+ <g transform="translate(190 710) rotate(-18)"><rect width="145" height="92" rx="20" fill="url(#red)" stroke="#fff" stroke-width="8"/><path d="M25 18l95 55M120 18L25 75" stroke="#fff" stroke-width="5" opacity=".35"/></g>
+ <g transform="translate(420 730) rotate(12)"><rect width="145" height="92" rx="20" fill="url(#blue)" stroke="#fff" stroke-width="8"/><path d="M25 18l95 55M120 18L25 75" stroke="#fff" stroke-width="5" opacity=".35"/></g>
+ <g transform="translate(1080 710) rotate(15)"><rect width="145" height="92" rx="20" fill="url(#red)" stroke="#fff" stroke-width="8"/><path d="M25 18l95 55M120 18L25 75" stroke="#fff" stroke-width="5" opacity=".35"/></g>
+ <g transform="translate(1300 730) rotate(-12)"><rect width="145" height="92" rx="20" fill="url(#blue)" stroke="#fff" stroke-width="8"/><path d="M25 18l95 55M120 18L25 75" stroke="#fff" stroke-width="5" opacity=".35"/></g>
+</g>
+<text x="800" y="860" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="800" letter-spacing="9" fill="#fff">RED • WHITE • BLUE</text>
+</svg>
