@@ -1,199 +1,52 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#172c46">
-<title>St. Louis VFW Cornhole — League Manager</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#172c46"><title>St. Louis VFW Cornhole</title>
 <style>
-:root{--navy:#172c46;--navy2:#203e60;--gold:#e9b84b;--bg:#f3f5f8;--ink:#182334;--muted:#687587;--line:#dce2e9;--white:#fff;--green:#177b52;--red:#b63a3a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-header{background:linear-gradient(120deg,var(--navy),#274c70);color:white;padding:22px max(18px,calc((100vw - 1150px)/2));border-bottom:5px solid var(--gold)}
-.brand{display:flex;align-items:center;gap:14px}.shield{width:54px;height:54px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;font-size:27px;color:var(--gold);background:#ffffff10}
-h1{font-size:clamp(21px,4vw,30px);margin:0;letter-spacing:.4px}.tag{color:#e7edf4;font-size:12px;letter-spacing:2px;font-weight:700}.sub{margin-top:12px;color:#e4eaf1}
-.wrap{max-width:1150px;margin:auto;padding:18px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:8px 0 18px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 8px #14243a08}.stat{padding:16px}.stat b{display:block;font-size:26px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.6px}
-nav{display:flex;gap:7px;overflow:auto;padding:5px 0 13px}.tab{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:9px;padding:10px 14px;font-weight:700;white-space:nowrap;cursor:pointer}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.panel{padding:18px;margin-bottom:14px}.panel h2{margin:0 0 13px;font-size:20px;color:var(--navy)}.panel h3{margin:14px 0 8px;color:var(--navy);font-size:16px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted)}
-button,.button{cursor:pointer;border:0;border-radius:9px;padding:10px 13px;font-weight:700;background:var(--navy);color:#fff}.secondary{background:#e9eef4;color:var(--navy)}.gold{background:var(--gold);color:#30260f}.danger{background:#f8e8e8;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
-input,select{font:inherit;border:1px solid #cbd4df;border-radius:8px;padding:9px 10px;background:white;color:var(--ink);max-width:100%}
-#adminAuth{position:relative;z-index:20;pointer-events:auto}
-#adminAuth input{display:block;position:relative;z-index:21;width:100%;min-height:46px;pointer-events:auto!important;touch-action:manipulation;user-select:text;-webkit-user-select:text}
-#adminAuth .field{position:relative;z-index:21}input[type=number]{width:82px}input[type=text]{width:100%}
-label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:0 0 5px}.field{min-width:0}.row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}th{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-.teamlist{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.team{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center}.team input{min-width:0}
-.match{border:1px solid var(--line);border-radius:11px;padding:13px;margin:10px 0}.matchhead{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}.games{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.game{background:#f5f7fa;border-radius:9px;padding:9px}.game label{margin-bottom:6px}.game input{width:100%}
-.pill{display:inline-block;background:#edf2f7;color:#40536a;border-radius:20px;padding:4px 8px;font-size:11px;font-weight:800}.success{background:#e5f4ec;color:var(--green)}.warning{background:#fff3d8;color:#805b09}
-.hidden{display:none!important}.notice{padding:11px 13px;background:#fff7df;border:1px solid #f0d99a;border-radius:9px;color:#604a13;font-size:13px;margin:10px 0}.bracket{display:grid;grid-template-columns:repeat(3,minmax(190px,1fr));gap:12px;overflow:auto}.round{background:#f5f7fa;border-radius:10px;padding:10px}.round h3{margin:0 0 8px}.bracketmatch{background:white;border:1px solid var(--line);border-radius:8px;padding:9px;margin:8px 0;font-size:13px}.bracketmatch input{width:66px}.footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}
-@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.teamlist{grid-template-columns:1fr}.games{grid-template-columns:1fr 1fr 1fr}.panel{padding:14px}.wrap{padding:12px}.bracket{grid-template-columns:repeat(3,230px)}}
-</style>
-</head>
-<body>
-<header><div class="brand"><div class="shield">🏆</div><div><div class="tag">CORNHOLE CENTRAL PRESENTS</div><h1>ST. LOUIS VFW CORNHOLE</h1><div class="tag">THE NATION PLAYS HERE.</div></div></div><div class="sub">Tuesday Night League · League Manager</div></header>
-<main class="wrap">
-<div class="stats">
- <div class="stat"><b id="statTeams">10</b><span>Teams</span></div><div class="stat"><b>12</b><span>Regular weeks</span></div>
- <div class="stat"><b>15</b><span>Games each Tuesday</span></div><div class="stat"><b>13</b><span>Championship week</span></div>
-</div>
-<nav id="nav">
- <button class="tab active" data-tab="dashboard">Dashboard</button><button class="tab" data-tab="teams">Teams & Rosters</button>
- <button class="tab" data-tab="schedule">Schedule</button><button class="tab" data-tab="scores">Scorekeeping</button>
- <button class="tab" data-tab="standings">Standings</button><button class="tab" data-tab="playoffs">Week 13 Playoffs</button>
- <button class="tab" data-tab="settings">League & Sharing</button>
-</nav>
-<section id="dashboard" class="view">
- <div class="panel"><div class="between"><div><h2 id="seasonTitle">Season 1 — League Dashboard</h2><div class="muted">Your league command center</div></div><span class="pill success">ADMIN WORKSPACE</span></div>
- <div class="grid2" style="margin-top:15px"><div><h3>Season format</h3><p>10 teams · Tuesday nights · 12 regular-season weeks · Week 13 double elimination.</p><p>Each team plays one opponent three times per Tuesday. Five matchups create 15 individual games each league night.</p></div><div><h3>League scoring</h3><p><b>2 league points</b> for winning a weekly matchup (2–1 or 3–0). No points for a loss.</p><p>Tiebreakers: individual game wins, head-to-head result, then point differential.</p></div></div>
- <div class="notice">League data is shared online. Visitors can view the league; only the approved administrator can make changes. Use Export Backup regularly.</div>
- </div>
- <div class="panel"><h2>Quick actions</h2><div class="row"><button onclick="showTab('teams')">Set up teams</button><button class="secondary" onclick="generateSchedule()">Generate schedule</button><button class="secondary" onclick="showTab('scores')">Enter scores</button><button class="secondary" onclick="showTab('standings')">View standings</button></div></div>
- <div class="panel"><h2>Season checklist</h2><div id="checklist"></div></div>
-</section>
-<section id="teams" class="view hidden"><div class="panel"><div class="between"><div><h2>Teams & Rosters</h2><div class="muted">Rename the ten team slots and add players whenever you're ready.</div></div><button class="secondary" onclick="resetTeams()">Reset team names</button></div><div id="teamList" class="teamlist"></div></div></section>
-<section id="schedule" class="view hidden"><div class="panel"><div class="between"><div><h2>12-Week Schedule</h2><div class="muted">Weeks 1–9: complete round robin. Weeks 10–12: rematches.</div></div><button onclick="generateSchedule()">Generate / rebuild schedule</button></div><div class="notice">The first nine weeks ensure every team meets each of the other nine teams exactly once. Weeks 10–12 repeat the first three rounds.</div><div class="row"><label for="scheduleWeek">View week</label><select id="scheduleWeek" onchange="renderSchedule()"></select><span id="scheduleStatus" class="pill"></span></div><div id="scheduleMatches"></div></div></section>
-<section id="scores" class="view hidden"><div class="panel"><h2>Tuesday Night Scorekeeping</h2><p class="muted">Enter each game's final score. The matchup winner is the team that wins at least two of the three games.</p><div class="row"><label for="scoreWeek">Week</label><select id="scoreWeek" onchange="renderScores()"></select></div><div id="scoreMatches"></div></div></section>
-<section id="standings" class="view hidden"><div class="panel"><div class="between"><div><h2>League Standings</h2><div class="muted">Calculated from completed matchup results.</div></div><button class="secondary" onclick="exportCSV()">Export standings CSV</button></div><div style="overflow:auto"><table><thead><tr><th>#</th><th>Team</th><th class="num">Pts</th><th class="num">Match W-L</th><th class="num">Games W-L</th><th class="num">PF</th><th class="num">PA</th><th class="num">Diff</th></tr></thead><tbody id="standingsBody"></tbody></table></div><p class="small">Standings sort by league points, game wins, head-to-head result, then point differential. In a multi-team tie where head-to-head cannot resolve the tie cleanly, point differential is used.</p></div></section>
-<section id="playoffs" class="view hidden"><div class="panel"><h2>Week 13 — Double-Elimination Championship</h2><p class="muted">All ten teams qualify by default, seeded by final regular-season standings. The top six seeds receive first-round byes in the winners bracket.</p><div class="row"><button onclick="seedPlayoffs()">Seed from current standings</button><button class="secondary" onclick="clearPlayoffScores()">Clear playoff scores</button></div><div id="playoffArea"></div><div class="notice">The bracket workspace provides seed assignments and editable match results. For a formal event, verify the bracket progression and match order with the tournament director before play; this offline edition does not automatically advance teams through every losers-bracket dependency.</div></div></section>
-<section id="settings" class="view hidden"><div class="panel"><h2>League Settings</h2><div class="grid2"><div class="field"><label>League name</label><input id="leagueName" type="text" value="St. Louis VFW Cornhole"></div><div class="field"><label>Season name</label><input id="seasonName" type="text" value="Season 1"></div></div><div class="row" style="margin-top:12px"><button onclick="saveSettings()">Save settings</button><button class="secondary" onclick="exportBackup()">Export backup (JSON)</button><label class="button secondary" for="importFile">Import backup</label><input id="importFile" type="file" accept=".json,application/json" class="hidden" onchange="importBackup(event)"></div><h3>Website access</h3><div id="connectionStatus" class="notice">Connecting to the shared league database…</div><div id="adminAuth" class="panel" style="padding:12px"><h3>Administrator sign-in</h3><div class="grid2"><div class="field"><label>Email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Admin email"></div><div class="field"><label>Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password"></div></div><div class="row" style="margin-top:10px"><button id="adminSignInButton" onclick="adminSignIn()">Sign in</button><button class="secondary hidden" id="adminSignOut" onclick="adminSignOutNow()">Sign out</button></div></div><p class="small">Visitors can view the league. Only the approved league administrator can edit scores, teams, rosters, and settings.</p><h3>Data management</h3><div class="row"><button class="danger" onclick="clearAllData()">Clear all league data</button></div></div></section>
-<div class="footer">St. Louis VFW Cornhole · Powered by Cornhole Central · Public league website</div>
-</main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const KEY='slvfw-cornhole-v1';
-const defaults=()=>({league:'St. Louis VFW Cornhole',season:'Season 1',teams:Array.from({length:10},(_,i)=>({name:`Team ${i+1}`,players:[]})),schedule:[],scores:{},playoffSeeds:[],playoffScores:{},published:false});
-let data=load();
-function load(){try{return {...defaults(),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){return defaults()}}
-function save(){localStorage.setItem(KEY,JSON.stringify(data));renderAll()}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function showTab(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='schedule')renderSchedule();if(id==='scores')renderScores();if(id==='standings')renderStandings();if(id==='playoffs')renderPlayoffs()}
-document.getElementById('nav').addEventListener('click',e=>{let b=e.target.closest('[data-tab]');if(b)showTab(b.dataset.tab)});
-function roundRobin(){let a=Array.from({length:10},(_,i)=>i);let weeks=[];for(let r=0;r<9;r++){let pairs=[];for(let i=0;i<5;i++)pairs.push([a[i],a[9-i]]);weeks.push(pairs);a=[a[0],a[9],...a.slice(1,9)];}return [...weeks,...weeks.slice(0,3)].map((pairs,w)=>pairs.map((p,i)=>({id:`w${w+1}m${i+1}`,a:p[0],b:p[1]})))}
-function generateSchedule(){data.schedule=roundRobin();data.published=false;save();showTab('schedule')}
-function renderTeams(){document.getElementById('teamList').innerHTML=data.teams.map((t,i)=>`<div class="team"><div><label>Team ${i+1}</label><input type="text" value="${esc(t.name)}" onchange="renameTeam(${i},this.value)"><div class="small">${t.players.length?esc(t.players.join(', ')):'Roster not entered'}</div></div><button class="secondary" onclick="editRoster(${i})">Roster</button></div>`).join('')}
-function renameTeam(i,v){data.teams[i].name=v.trim()||`Team ${i+1}`;save()}
-function editRoster(i){let current=data.teams[i].players.join(', ');let v=prompt(`Players for ${data.teams[i].name} (separate names with commas):`,current);if(v===null)return;data.teams[i].players=v.split(',').map(x=>x.trim()).filter(Boolean);save()}
-function resetTeams(){if(!confirm('Reset all team names and rosters?'))return;data.teams=defaults().teams;save()}
-function fillWeekSelects(){['scheduleWeek','scoreWeek'].forEach(id=>{let el=document.getElementById(id),old=el.value||'1';el.innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">Week ${i+1}</option>`).join('');el.value=old})}
-function weekData(w){if(!data.schedule.length)data.schedule=roundRobin();return data.schedule[Number(w)-1]||[]}
-function teamName(i){return data.teams[i]?.name||`Team ${i+1}`}
-function renderSchedule(){fillWeekSelects();let w=document.getElementById('scheduleWeek').value||'1';let matches=weekData(w);document.getElementById('scheduleStatus').textContent=`${matches.length} matchups · 15 games`;document.getElementById('scheduleMatches').innerHTML=matches.map((m,i)=>`<div class="match"><div class="matchhead"><b>Matchup ${i+1}</b><span class="pill">3 games</span></div><div class="between"><b>${esc(teamName(m.a))}</b><span class="muted">VS</span><b>${esc(teamName(m.b))}</b></div></div>`).join('')}
-function scoreKey(w,id,g){return `${w}_${id}_${g}`}
-function getGame(w,m,g){return data.scores[scoreKey(w,m.id,g)]||{a:'',b:''}}
-function renderScores(){fillWeekSelects();let w=document.getElementById('scoreWeek').value||'1';document.getElementById('scoreMatches').innerHTML=weekData(w).map((m,i)=>{let games=[0,1,2].map(g=>{let s=getGame(w,m,g);return `<div class="game"><label>Game ${g+1}</label><div class="small">${esc(teamName(m.a))}</div><input aria-label="Team A score" type="number" min="0" value="${s.a}" onchange="setScore('${w}','${m.id}',${g},'a',this.value)"><div class="small" style="margin:5px 0">${esc(teamName(m.b))}</div><input aria-label="Team B score" type="number" min="0" value="${s.b}" onchange="setScore('${w}','${m.id}',${g},'b',this.value)"></div>`}).join('');let res=matchResult(w,m);return `<div class="match"><div class="matchhead"><b>${esc(teamName(m.a))} vs ${esc(teamName(m.b))}</b><span class="pill ${res.done?'success':''}">${res.done?`${res.aw}-${res.bw} games`:'Awaiting scores'}</span></div><div class="games">${games}</div></div>`}).join('')}
-function setScore(w,id,g,side,val){let m=weekData(w).find(x=>x.id===id);let s=getGame(w,m,g);s[side]=val===''?'':Math.max(0,Number(val));data.scores[scoreKey(w,id,g)]=s;save();document.getElementById('scoreWeek').value=w;renderScores()}
-function matchResult(w,m){let aw=0,bw=0,pfA=0,pfB=0,complete=0;for(let g=0;g<3;g++){let s=getGame(w,m,g);if(s.a!==''&&s.b!==''){let a=Number(s.a),b=Number(s.b);if(a===b)continue;complete++;if(a>b)aw++;else bw++;pfA+=a;pfB+=b}}return {aw,bw,pfA,pfB,done:complete===3&&(aw!==bw)}}
-function stats(){let st=data.teams.map((t,i)=>({i,name:t.name,pts:0,mw:0,ml:0,gw:0,gl:0,pf:0,pa:0,opp:{}}));for(let w=1;w<=12;w++)for(let m of weekData(w)){let r=matchResult(w,m),A=st[m.a],B=st[m.b];for(let g=0;g<3;g++){let s=getGame(w,m,g);if(s.a!==''&&s.b!==''&&Number(s.a)!==Number(s.b)){let a=Number(s.a),b=Number(s.b);A.pf+=a;A.pa+=b;B.pf+=b;B.pa+=a;if(a>b){A.gw++;B.gl++}else{B.gw++;A.gl++}}}if(r.done){if(r.aw>r.bw){A.pts+=2;A.mw++;B.ml++;A.opp[B.i]=1;B.opp[A.i]=-1}else{B.pts+=2;B.mw++;A.ml++;B.opp[A.i]=1;A.opp[B.i]=-1}}}return st.sort((a,b)=>b.pts-a.pts||b.gw-a.gw||(b.opp[a.i]||0)-(a.opp[b.i]||0)||((b.pf-b.pa)-(a.pf-a.pa))||a.name.localeCompare(b.name))}
-function renderStandings(){document.getElementById('standingsBody').innerHTML=stats().map((s,i)=>`<tr><td>${i+1}</td><td><b>${esc(s.name)}</b></td><td class="num"><b>${s.pts}</b></td><td class="num">${s.mw}-${s.ml}</td><td class="num">${s.gw}-${s.gl}</td><td class="num">${s.pf}</td><td class="num">${s.pa}</td><td class="num">${s.pf-s.pa>0?'+':''}${s.pf-s.pa}</td></tr>`).join('')}
-function seedPlayoffs(){data.playoffSeeds=stats().map(s=>s.i);data.playoffScores={};save();renderPlayoffs()}
-function clearPlayoffScores(){if(confirm('Clear playoff scores and keep current seeds?')){data.playoffScores={};save();renderPlayoffs()}}
-function renderPlayoffs(){let seeds=data.playoffSeeds.length?data.playoffSeeds:stats().map(s=>s.i);let rounds=[['Winners — Opening round',[[6,9],[7,8]]],['Winners — Quarterfinals',[[0,'W1-2'],[3,4],[2,5],[1,'W1-1']]],['Winners — Semifinals', [['W2-1','W2-2'],['W2-3','W2-4']]],['Winners — Final',[['W3-1','W3-2']]]];let html=`<p class="small">Seeds based on current standings. Top six seeds receive byes into the winners quarterfinals.</p><div class="bracket">`;rounds.forEach((r,ri)=>{html+=`<div class="round"><h3>${r[0]}</h3>`;r[1].forEach((pair,mi)=>{let label=x=>typeof x==='number'?`${x+1}. ${esc(teamName(seeds[x]))}`:x;html+=`<div class="bracketmatch"><b>Match ${mi+1}</b><div>${label(pair[0])}</div><div>${label(pair[1])}</div><div class="small">Winner advances · loser drops to losers bracket</div></div>`});html+='</div>'});html+='</div><div class="notice">The winners bracket seed layout is displayed as a planning bracket. Record the official losers-bracket routing and grand-final reset with the tournament director; this release does not automate double-elimination advancement.</div>';document.getElementById('playoffArea').innerHTML=html}
-function saveSettings(){data.league=document.getElementById('leagueName').value.trim()||'St. Louis VFW Cornhole';data.season=document.getElementById('seasonName').value.trim()||'Season 1';save();alert('League settings saved.')}
-function exportBackup(){download(`${slug(data.league)}-backup.json`,JSON.stringify(data,null,2),'application/json')}
-function importBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let v=JSON.parse(r.result);if(!v.teams||!v.scores)throw Error();data={...defaults(),...v};save();alert('Backup imported.')}catch(err){alert('That backup file could not be read.')}};r.readAsText(f);e.target.value=''}
-function exportCSV(){let rows=[['Rank','Team','League Points','Match Wins','Match Losses','Game Wins','Game Losses','Points For','Points Against','Differential'],...stats().map((s,i)=>[i+1,s.name,s.pts,s.mw,s.ml,s.gw,s.gl,s.pf,s.pa,s.pf-s.pa])];download('st-louis-vfw-standings.csv',rows.map(r=>r.map(x=>`"${String(x).replace(/"/g,'""')}"`).join(',')).join('\n'),'text/csv')}
-function download(name,content,type){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
-function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')}
-function clearAllData(){if(confirm('Permanently clear all saved teams, schedule and scores in this browser? Export a backup first if needed.')){data=defaults();save();location.reload()}}
-function renderAll(){document.title=data.league+' — League Manager';document.querySelector('header h1').textContent=data.league.toUpperCase();document.getElementById('seasonTitle').textContent=data.season+' — League Dashboard';document.getElementById('statTeams').textContent=data.teams.length;document.getElementById('leagueName').value=data.league;document.getElementById('seasonName').value=data.season;renderTeams();renderStandings();document.getElementById('checklist').innerHTML=`<p>✓ League identity configured</p><p>✓ Ten team slots created</p><p>${data.schedule.length?'✓':'○'} 12-week schedule generated</p><p>${Object.keys(data.scores).length?'✓':'○'} Score entry started</p><p>${data.playoffSeeds.length?'✓':'○'} Playoff seeds prepared</p>`}
-renderAll();fillWeekSelects();
-</script>
-<script>
-// Shared database connection. The publishable key is intended for browser use;
-// database row-level security is the actual write-access boundary.
-const SUPABASE_URL = 'https://rpgkwjcxnzxrxwrtuwju.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable__a6qPHy32EGPzy5T30sVKQ_d0JUnrDb';
-const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-let isLeagueAdmin = false;
-let remoteReady = false;
-let remoteWriteBusy = false;
-const localSave = save;
-function setConnection(message, good=false){const el=document.getElementById('connectionStatus'); if(el){el.textContent=message;el.className='notice'+(good?' success':'');}}
-function applyAccess(){
-  // Keep the two sign-in controls focusable on mobile, even in public/read-only mode.
-  const emailField=document.getElementById('adminEmail');
-  const passwordField=document.getElementById('adminPassword');
-  [emailField,passwordField].forEach(el=>{if(el){el.disabled=false;el.readOnly=false;el.removeAttribute('disabled');el.setAttribute('tabindex','0');}});
-  document.body.classList.toggle('readonly',!isLeagueAdmin);
-  document.querySelectorAll('#teamList input, #teamList button, #scoreMatches input, #settings input:not(#adminEmail):not(#adminPassword), #settings button:not(#adminSignOut):not(#adminSignInButton), #schedule button, #playoffs button').forEach(el=>{el.disabled=!isLeagueAdmin;});
-  document.querySelectorAll('button[onclick]').forEach(el=>{if(!['adminSignIn()','adminSignOutNow()'].includes(el.getAttribute('onclick')) && !el.closest('#nav') && !el.closest('#adminAuth')) el.disabled=!isLeagueAdmin;});
-  document.getElementById('adminSignOut')?.classList.toggle('hidden',!isLeagueAdmin);
-  document.getElementById('adminAuth')?.classList.toggle('hidden',isLeagueAdmin);
-  const badge=document.querySelector('#dashboard .pill'); if(badge){badge.textContent=isLeagueAdmin?'ADMIN SIGNED IN':'PUBLIC VIEW';badge.className='pill '+(isLeagueAdmin?'success':'');}
-}
-// Reassert mobile input behavior whenever the administrator panel is displayed.
-document.querySelectorAll('#adminEmail,#adminPassword').forEach(el=>{
-  el.disabled=false; el.readOnly=false; el.tabIndex=0;
-  el.addEventListener('touchend',()=>{el.disabled=false;el.readOnly=false;},{passive:true});
-});
-async function adminSignIn(){
- const email=document.getElementById('adminEmail').value.trim(), password=document.getElementById('adminPassword').value;
- if(!email||!password){alert('Enter your administrator email and password.');return;}
- const {error}=await sb.auth.signInWithPassword({email,password});
- if(error){alert('Sign-in failed: '+error.message);return;}
- await checkAdmin();
-}
-async function adminSignOutNow(){await sb.auth.signOut();isLeagueAdmin=false;applyAccess();setConnection('Signed out. The league is available in public read-only mode.',true);}
-async function checkAdmin(){
- const {data:{user}}=await sb.auth.getUser();
- if(!user){isLeagueAdmin=false;applyAccess();return;}
- const {data,error}=await sb.rpc('is_league_admin');
- isLeagueAdmin=!error && data===true;
- applyAccess();
- if(isLeagueAdmin)setConnection('Connected — administrator mode. Changes sync to everyone.',true);
- else setConnection('Signed in, but this account is not an approved league administrator. Read-only access remains enabled.');
-}
-async function loadRemote(){
- setConnection('Loading shared league data…');
- try{
-  const [settingsR,teamsR,playersR,matchupsR,gamesR]=await Promise.all([
-   sb.from('league_settings').select('*'),sb.from('teams').select('*').order('team_number'),sb.from('players').select('*'),sb.from('matchups').select('*').order('week_number'),sb.from('games').select('*')
-  ]);
-  for(const r of [settingsR,teamsR,playersR,matchupsR,gamesR]) if(r.error) throw r.error;
-  const teamRows=teamsR.data||[];
-  if(teamRows.length){
-   const playersByTeam={}; (playersR.data||[]).forEach(p=>(playersByTeam[p.team_id]??=[]).push(p.player_name));
-   data.teams=teamRows.map(t=>({id:t.id,name:t.team_name,players:playersByTeam[t.id]||[]}));
-   const teamIndex={};teamRows.forEach((t,i)=>teamIndex[t.id]=i);
-   data.schedule=[];data.scores={};
-   const matchById={};
-   (matchupsR.data||[]).forEach(m=>{const item={id:m.id,a:teamIndex[m.team_one_id],b:teamIndex[m.team_two_id]};if(item.a===undefined||item.b===undefined)return;(data.schedule[m.week_number-1]??=[]).push(item);matchById[m.id]={...item,week:m.week_number};});
-   (gamesR.data||[]).forEach(g=>{const m=matchById[g.matchup_id];if(!m)return;data.scores[scoreKey(m.week,m.id,g.game_number-1)]={a:g.team_one_score??'',b:g.team_two_score??''};});
-   data.schedule=data.schedule.map(w=>w||[]);
-  }
-  if(settingsR.data?.[0]){data.league=settingsR.data[0].league_name||data.league;data.season=settingsR.data[0].season_name||data.season;}
-  localStorage.setItem(KEY,JSON.stringify(data));remoteReady=true;renderAll();fillWeekSelects();
-  setConnection('Connected — live shared league data loaded.',true);
- }catch(e){setConnection('Database connection issue: '+e.message+' (Check the Supabase URL, key, and table policies.)');}
- await checkAdmin();
-}
-async function persistRemote(){
- if(!isLeagueAdmin||!remoteReady||remoteWriteBusy)return;
- remoteWriteBusy=true;setConnection('Saving changes to the shared league…');
- try{
-  // Clear child rows before parents, then recreate a consistent snapshot.
-  for(const table of ['games','matchups','players','teams','league_settings']){const {error}=await sb.from(table).delete().not('id','is',null);if(error)throw error;}
-  const settings={league_name:data.league,season_name:data.season};
-  const {error:se}=await sb.from('league_settings').insert(settings);if(se)throw se;
-  const teamRows=data.teams.map((t,i)=>({team_number:i+1,team_name:t.name}));
-  const {data:insertedTeams,error:te}=await sb.from('teams').insert(teamRows).select('id,team_number');if(te)throw te;
-  const teamIds=[];insertedTeams.forEach(t=>teamIds[t.team_number-1]=t.id);
-  const playerRows=[];data.teams.forEach((t,i)=>t.players.forEach(name=>playerRows.push({team_id:teamIds[i],player_name:name})));
-  if(playerRows.length){const {error}=await sb.from('players').insert(playerRows);if(error)throw error;}
-  const matchupRows=[];data.schedule.forEach((week,wi)=>(week||[]).forEach(m=>matchupRows.push({week_number:wi+1,team_one_id:teamIds[m.a],team_two_id:teamIds[m.b],_local_id:m.id})));
-  const {data:insertedMatches,error:me}=await sb.from('matchups').insert(matchupRows.map(({_local_id,...row})=>row)).select('id,week_number,team_one_id,team_two_id');if(me)throw me;
-  const lookup={};insertedMatches.forEach(m=>{const a=teamIds.indexOf(m.team_one_id),b=teamIds.indexOf(m.team_two_id);const local=(data.schedule[m.week_number-1]||[]).find(x=>x.a===a&&x.b===b);if(local)lookup[`${m.week_number}_${local.id}`]=m.id;});
-  const gameRows=[];for(const week of data.schedule)for(const m of (week||[])){const wk=data.schedule.indexOf(week)+1,mid=lookup[`${wk}_${m.id}`];if(!mid)continue;for(let g=0;g<3;g++){const sc=getGame(wk,m,g);if(sc.a!==''&&sc.b!=='')gameRows.push({matchup_id:mid,game_number:g+1,team_one_score:Number(sc.a),team_two_score:Number(sc.b)});}}
-  if(gameRows.length){const {error}=await sb.from('games').insert(gameRows);if(error)throw error;}
-  setConnection('Saved — everyone now sees the latest league updates.',true);
- }catch(e){setConnection('Save failed: '+e.message+' Your local browser copy is retained.');}
- finally{remoteWriteBusy=false;}
-}
-save=function(){localSave();if(isLeagueAdmin)persistRemote();};
-// Guard all edit entry points even if a visitor manually triggers a UI handler.
-const guarded=['renameTeam','editRoster','resetTeams','generateSchedule','setScore','saveSettings','seedPlayoffs','clearPlayoffScores','clearAllData','importBackup'];
-for(const name of guarded){const original=window[name];if(typeof original==='function')window[name]=function(...args){if(!isLeagueAdmin){alert('Only the league administrator can make changes.');return;}return original.apply(this,args);};}
-sb.auth.onAuthStateChange(()=>{setTimeout(checkAdmin,0);});
-loadRemote();
-</script>
-
-</body></html>
+:root{--navy:#172c46;--blue:#274c70;--gold:#e9b84b;--bg:#f3f5f8;--ink:#182334;--muted:#687587;--line:#dce2e9;--green:#177b52;--red:#b63a3a}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Arial,sans-serif}header{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;padding:20px max(16px,calc((100vw - 1100px)/2));border-bottom:5px solid var(--gold)}.brand{display:flex;align-items:center;gap:13px}.shield{width:52px;height:52px;border:2px solid var(--gold);border-radius:13px;display:grid;place-items:center;font-size:26px;color:var(--gold)}h1{font-size:clamp(20px,4vw,29px);margin:0}.tag{font-size:11px;letter-spacing:2px;font-weight:800;color:#e7edf4}.sub{margin-top:10px;color:#e4eaf1}.wrap{max-width:1100px;margin:auto;padding:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:8px 0 16px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 8px #14243a08}.stat{padding:13px}.stat b{display:block;font-size:24px;color:var(--navy)}.stat span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase}.panel{padding:16px;margin-bottom:13px}.panel h2{margin:0 0 12px;color:var(--navy);font-size:20px}h3{color:var(--navy);margin:14px 0 8px;font-size:16px}nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px}.tab,button,.button{border:0;border-radius:9px;padding:10px 13px;font:inherit;font-weight:700;cursor:pointer}.tab{background:white;color:var(--navy);border:1px solid var(--line);white-space:nowrap}.tab.active,button{background:var(--navy);color:white}.secondary{background:#e9eef4;color:var(--navy)}.danger{background:#f8e8e8;color:var(--red)}button:disabled{opacity:.45}input,select{font:inherit;border:1px solid #cbd4df;border-radius:8px;padding:10px;background:#fff;color:var(--ink);max-width:100%;width:100%}label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:0 0 5px}.field{min-width:0;flex:1}.row,.between{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.muted,.small{color:var(--muted)}.small{font-size:12px}.notice{padding:11px;background:#fff7df;border:1px solid #f0d99a;border-radius:9px;color:#604a13;font-size:13px;margin:10px 0}.pill{display:inline-block;border-radius:20px;background:#edf2f7;padding:4px 8px;font-size:11px;font-weight:800;color:#40536a}.success{background:#e5f4ec;color:var(--green)}.teamlist{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.team,.match{border:1px solid var(--line);border-radius:10px;padding:11px;margin:8px 0}.team{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.matchhead{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:9px}.games{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.game{background:#f5f7fa;border-radius:9px;padding:9px}.hidden{display:none!important}table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid var(--line)}th{font-size:11px;color:var(--muted);text-transform:uppercase}.num{text-align:right}.footer{text-align:center;color:var(--muted);font-size:12px;padding:18px}@media(max-width:650px){.grid2,.teamlist{grid-template-columns:1fr}.games{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{padding:13px}.wrap{padding:10px}}
+</style></head><body>
+<header><div class="brand"><div class="shield">🏆</div><div><div class="tag">CORNHOLE CENTRAL PRESENTS</div><h1 id="brandTitle">ST. LOUIS VFW CORNHOLE</h1><div class="tag">THE NATION PLAYS HERE.</div></div></div><div class="sub">Tuesday Night League · Public League Website</div></header>
+<main class="wrap"><div class="stats"><div class="stat"><b id="statTeams">10</b><span>Teams</span></div><div class="stat"><b id="statWeeks">12</b><span>Regular season weeks</span></div><div class="stat"><b id="cloudStatus">Connecting…</b><span>Live league data</span></div></div>
+<nav id="nav"><button class="tab active" data-tab="dashboard">Dashboard</button><button class="tab" data-tab="teams">Teams & Rosters</button><button class="tab" data-tab="schedule">Schedule</button><button class="tab" data-tab="scores">Scorekeeping</button><button class="tab" data-tab="standings">Standings</button><button class="tab" data-tab="settings">Admin Login</button></nav>
+<section id="dashboard" class="view"><div class="panel"><div class="between"><div><h2 id="seasonTitle">League Dashboard</h2><div class="muted">League information and current standings</div></div><span id="rolePill" class="pill">PUBLIC VIEW</span></div><div class="grid2"><div><h3>Season format</h3><p>Each matchup consists of three games. The weekly matchup winner earns 2 league points.</p><p>Every team meets every other team before any rematches. Bye weeks are built in when the team count is odd.</p></div><div><h3>Standings tiebreakers</h3><p>League points, individual game wins, head-to-head, then point differential.</p><p class="small">The league updates across devices when the administrator saves changes.</p></div></div><div id="dashMessage" class="notice">Loading shared league data…</div></div><div class="panel"><h2>Top of the standings</h2><div id="topStandings"></div></div></section>
+<section id="teams" class="view hidden"><div class="panel"><div class="between"><div><h2>Teams & Rosters</h2><div class="muted">Team list and player rosters</div></div><button class="admin-only hidden" onclick="addTeam()">+ Add team</button></div><div id="teamList" class="teamlist"></div></div></section>
+<section id="schedule" class="view hidden"><div class="panel"><div class="between"><div><h2>Regular Season Schedule</h2><div class="muted">Round robin first, rematches afterward</div></div><button class="admin-only hidden" onclick="buildSchedule()">Generate schedule</button></div><div class="row"><div class="field"><label>Choose week</label><select id="scheduleWeek" onchange="renderSchedule()"></select></div><span id="scheduleInfo" class="pill"></span></div><div id="scheduleMatches"></div></div></section>
+<section id="scores" class="view hidden"><div class="panel"><h2>Scorekeeping</h2><p class="muted">Three games per matchup. Scores can only be changed by the league administrator.</p><div class="field"><label>Choose week</label><select id="scoreWeek" onchange="renderScores()"></select></div><div id="scoreMatches"></div></div></section>
+<section id="standings" class="view hidden"><div class="panel"><h2>League Standings</h2><div style="overflow:auto"><table><thead><tr><th>#</th><th>Team</th><th class="num">Pts</th><th class="num">Match W-L</th><th class="num">Games W-L</th><th class="num">Diff</th></tr></thead><tbody id="standingsBody"></tbody></table></div></div></section>
+<section id="settings" class="view hidden"><div class="panel"><h2>Administrator Access</h2><div id="loginArea"><p class="muted">Public visitors can view the league. Sign in with your administrator account to manage teams, rosters, schedules, and scores.</p><div class="grid2"><div class="field"><label>Email</label><input id="loginEmail" type="email" autocomplete="username" placeholder="Administrator email"></div><div class="field"><label>Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Password"></div></div><div class="row" style="margin-top:12px"><button onclick="signIn()">Sign in</button><span id="loginMessage" class="small" aria-live="polite"></span></div></div><div id="adminArea" class="hidden"><p class="pill success">ADMINISTRATOR SIGNED IN</p><p>You have permission to manage this league. Changes are saved to the shared database.</p><div class="grid2"><div class="field"><label>League name</label><input id="leagueName" type="text"></div><div class="field"><label>Season name</label><input id="seasonName" type="text"></div></div><div class="row" style="margin-top:12px"><button onclick="saveSettings()">Save league settings</button><button class="secondary" onclick="signOut()">Sign out</button></div></div><div id="cloudError" class="notice hidden"></div></div></section>
+<div class="footer">St. Louis VFW Cornhole · Powered by Cornhole Central · The Nation Plays Here.</div></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const SUPABASE_URL='https://rpgkwjcxnzxrxwrtuwju.supabase.co';
+const SUPABASE_KEY='sb_publishable__a6qPHy32EGPzy5T30sVKQ_d0JUnrDb';
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const defaults=()=>({league:'St. Louis VFW Cornhole',season:'Season 1',teams:Array.from({length:10},(_,i)=>({id:'t'+(i+1),name:'Team '+(i+1),players:[]})),schedule:[],scores:{},playoffSeeds:[],playoffScores:{}});
+let data=defaults(),isAdmin=false,session=null,saveTimer=null;
+const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setStatus(s){$('cloudStatus').textContent=s}
+function showTab(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));if(id==='schedule')renderSchedule();if(id==='scores')renderScores();if(id==='standings')renderStandings()}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)showTab(b.dataset.tab)});
+function applyPermissions(){document.querySelectorAll('.admin-only').forEach(x=>x.classList.toggle('hidden',!isAdmin));$('rolePill').textContent=isAdmin?'ADMIN MODE':'PUBLIC VIEW';$('loginArea').classList.toggle('hidden',isAdmin);$('adminArea').classList.toggle('hidden',!isAdmin);}
+async function verifyAdmin(){if(!session){isAdmin=false;applyPermissions();return}const {data:ok,error}=await client.rpc('is_league_admin');isAdmin=!error&&ok===true;applyPermissions();}
+async function loadCloud(){setStatus('Loading…');try{const {data:row,error}=await client.from('league_state').select('data').eq('id',1).maybeSingle();if(error)throw error;if(row?.data)data={...defaults(),...row.data};else{data=defaults();$('dashMessage').textContent='The shared league has not been initialized yet. The administrator can sign in and save the league settings to create it.';}setStatus('Connected');renderAll();}catch(e){setStatus('Offline');$('dashMessage').textContent='Could not load shared league data: '+(e.message||'Check the database connection.');$('cloudError').textContent=e.message||String(e);$('cloudError').classList.remove('hidden');}}
+async function signIn(){const email=$('loginEmail').value.trim(),password=$('loginPassword').value;if(!email||!password){$('loginMessage').textContent='Enter your email and password.';return}$('loginMessage').textContent='Signing in…';const {data:auth,error}=await client.auth.signInWithPassword({email,password});if(error){$('loginMessage').textContent=error.message;return}session=auth.session;await verifyAdmin();if(!isAdmin){await client.auth.signOut();session=null;$('loginMessage').textContent='This account is not approved as a league administrator.';return}$('loginMessage').textContent='Signed in.';await loadCloud();if(!data.schedule.length)buildSchedule(false);showTab('dashboard');}
+async function signOut(){await client.auth.signOut();session=null;isAdmin=false;applyPermissions();renderAll();}
+async function saveCloud(){if(!isAdmin){alert('Administrator sign-in is required.');return}setStatus('Saving…');const {error}=await client.from('league_state').upsert({id:1,data,updated_at:new Date().toISOString()},{onConflict:'id'});if(error){setStatus('Save failed');$('cloudError').textContent=error.message;$('cloudError').classList.remove('hidden');alert('Could not save to the shared league: '+error.message);return}$('cloudError').classList.add('hidden');setStatus('Up to date');renderAll();}
+function save(){renderAll();clearTimeout(saveTimer);setStatus('Unsaved changes');saveTimer=setTimeout(saveCloud,500)}
+function roundRobinSchedule(){const n=data.teams.length;if(n<2)return[];let ids=data.teams.map(t=>t.id);if(n%2)ids.push(null);const size=ids.length,rounds=size-1,rotation=ids.slice(),first=[];for(let r=0;r<rounds;r++){const matches=[];for(let i=0;i<size/2;i++){let a=rotation[i],b=rotation[size-1-i];if(a&&b)matches.push({id:`r${r+1}m${i+1}`,a,b});}first.push(matches);rotation.splice(1,0,rotation.pop());}const total=Math.max(12,rounds);const schedule=first.slice();for(let i=rounds;i<total;i++)schedule.push(first[(i-rounds)%rounds].map((m,j)=>({...m,id:`r${i+1}m${j+1}`})));return schedule;}
+function buildSchedule(confirmRebuild=true){if(confirmRebuild&&data.schedule.length&&!confirm('Rebuild the schedule? Existing scores will remain, but matchup IDs may change.'))return;data.schedule=roundRobinSchedule();save();renderSchedule();}
+function teamIndex(id){return data.teams.findIndex(t=>t.id===id)}function teamName(id){return data.teams.find(t=>t.id===id)?.name||'Bye'}function weekData(w){return data.schedule[Number(w)-1]||[]}
+function addTeam(){const name=prompt('Enter the new team name:');if(!name||!name.trim())return;data.teams.push({id:'t'+Date.now().toString(36),name:name.trim(),players:[]});data.schedule=[];save();}
+function renameTeam(id,value){const t=data.teams.find(x=>x.id===id);if(t){t.name=value.trim()||t.name;save()}}
+function editRoster(id){const t=data.teams.find(x=>x.id===id);if(!t)return;const value=prompt('Enter player names separated by commas:',t.players.join(', '));if(value===null)return;t.players=value.split(',').map(x=>x.trim()).filter(Boolean);save()}
+function removeTeam(id){const t=data.teams.find(x=>x.id===id);if(!t||!confirm(`Remove ${t.name}? You should rebuild the schedule afterward.`))return;data.teams=data.teams.filter(x=>x.id!==id);data.schedule=[];save()}
+function renderTeams(){$('teamList').innerHTML=data.teams.map((t,i)=>`<div class="team"><div><label>Team ${i+1}</label><input class="admin-only ${isAdmin?'':'hidden'}" value="${esc(t.name)}" onchange="renameTeam('${t.id}',this.value)"><b class="${isAdmin?'hidden':''}">${esc(t.name)}</b><div class="small">${t.players.length?esc(t.players.join(', ')):'Roster not entered'}</div></div><div class="row"><button class="secondary" onclick="editRoster('${t.id}')" ${isAdmin?'':'disabled'}>Roster</button>${isAdmin?`<button class="danger" onclick="removeTeam('${t.id}')">Remove</button>`:''}</div></div>`).join('')||'<p class="muted">No teams have been added yet.</p>'}
+function fillWeeks(){['scheduleWeek','scoreWeek'].forEach(id=>{const el=$(id),old=el.value||'1';el.innerHTML=Array.from({length:data.schedule.length},(_,i)=>`<option value="${i+1}">Week ${i+1}</option>`).join('');if(data.schedule.length)el.value=String(Math.min(Number(old),data.schedule.length));});$('statWeeks').textContent=data.schedule.length||Math.max(12,data.teams.length-(data.teams.length%2?0:1));}
+function renderSchedule(){fillWeeks();const w=$('scheduleWeek').value||'1',matches=weekData(w);$('scheduleInfo').textContent=`${matches.length} matchups · ${data.teams.length%2?'1 bye':'no byes'}`;$('scheduleMatches').innerHTML=matches.map((m,i)=>`<div class="match"><div class="matchhead"><b>Matchup ${i+1}</b><span class="pill">3 games</span></div><div class="between"><b>${esc(teamName(m.a))}</b><span class="muted">VS</span><b>${esc(teamName(m.b))}</b></div></div>`).join('')+(data.teams.length%2?`<p class="notice">Bye: ${esc(data.teams.find(t=>!matches.some(m=>m.a===t.id||m.b===t.id))?.name||'—')}</p>`:'');}
+function scoreKey(w,id,g){return `${w}_${id}_${g}`}function getGame(w,m,g){return data.scores[scoreKey(w,m.id,g)]||{a:'',b:''}}
+function renderScores(){fillWeeks();const w=$('scoreWeek').value||'1';$('scoreMatches').innerHTML=weekData(w).map((m,i)=>{const games=[0,1,2].map(g=>{const s=getGame(w,m,g);return `<div class="game"><label>Game ${g+1}</label><div class="small">${esc(teamName(m.a))}</div><input type="number" min="0" value="${s.a}" ${isAdmin?'':'disabled'} onchange="setScore('${w}','${m.id}',${g},'a',this.value)"><div class="small" style="margin:5px 0">${esc(teamName(m.b))}</div><input type="number" min="0" value="${s.b}" ${isAdmin?'':'disabled'} onchange="setScore('${w}','${m.id}',${g},'b',this.value)"></div>`}).join('');const r=matchResult(w,m);return `<div class="match"><div class="matchhead"><b>${esc(teamName(m.a))} vs ${esc(teamName(m.b))}</b><span class="pill ${r.done?'success':''}">${r.done?`${r.aw}-${r.bw} games`:'Awaiting scores'}</span></div><div class="games">${games}</div></div>`}).join('')||'<p class="muted">Generate the schedule to begin.</p>'}
+function setScore(w,id,g,side,v){if(!isAdmin)return;const m=weekData(w).find(x=>x.id===id);if(!m)return;const s=getGame(w,m,g);s[side]=v===''?'':Math.max(0,Number(v));data.scores[scoreKey(w,id,g)]=s;save();$('scoreWeek').value=w;renderScores()}
+function matchResult(w,m){let aw=0,bw=0,complete=0;for(let g=0;g<3;g++){const s=getGame(w,m,g);if(s.a!==''&&s.b!==''&&Number(s.a)!==Number(s.b)){complete++;if(Number(s.a)>Number(s.b))aw++;else bw++;}}return{aw,bw,done:complete===3&&aw!==bw}}
+function stats(){const st=data.teams.map(t=>({id:t.id,name:t.name,pts:0,mw:0,ml:0,gw:0,gl:0,pf:0,pa:0,opp:{}}));for(let w=1;w<=data.schedule.length;w++)for(const m of weekData(w)){const A=st.find(x=>x.id===m.a),B=st.find(x=>x.id===m.b);if(!A||!B)continue;const r=matchResult(w,m);for(let g=0;g<3;g++){const s=getGame(w,m,g);if(s.a!==''&&s.b!==''&&Number(s.a)!==Number(s.b)){const a=Number(s.a),b=Number(s.b);A.pf+=a;A.pa+=b;B.pf+=b;B.pa+=a;if(a>b){A.gw++;B.gl++}else{B.gw++;A.gl++}}}if(r.done){if(r.aw>r.bw){A.pts+=2;A.mw++;B.ml++;A.opp[B.id]=1;B.opp[A.id]=-1}else{B.pts+=2;B.mw++;A.ml++;B.opp[A.id]=1;A.opp[B.id]=-1}}}return st.sort((a,b)=>b.pts-a.pts||b.gw-a.gw||((b.pf-b.pa)-(a.pf-a.pa))||a.name.localeCompare(b.name))}
+function renderStandings(){const rows=stats();$('standingsBody').innerHTML=rows.map((s,i)=>`<tr><td>${i+1}</td><td><b>${esc(s.name)}</b></td><td class="num"><b>${s.pts}</b></td><td class="num">${s.mw}-${s.ml}</td><td class="num">${s.gw}-${s.gl}</td><td class="num">${s.pf-s.pa>0?'+':''}${s.pf-s.pa}</td></tr>`).join('');$('topStandings').innerHTML=rows.slice(0,5).map((s,i)=>`<p><b>${i+1}. ${esc(s.name)}</b> <span class="muted">— ${s.pts} pts</span></p>`).join('')||'<p class="muted">Standings will appear when teams are added.</p>'}
+function renderAll(){document.title=data.league+' — League Manager';$('brandTitle').textContent=data.league.toUpperCase();$('seasonTitle').textContent=data.season+' — League Dashboard';$('statTeams').textContent=data.teams.length;$('leagueName').value=data.league;$('seasonName').value=data.season;renderTeams();renderStandings();fillWeeks();applyPermissions();}
+function saveSettings(){if(!isAdmin)return;data.league=$('leagueName').value.trim()||'St. Louis VFW Cornhole';data.season=$('seasonName').value.trim()||'Season 1';save()}
+loadCloud();client.auth.getSession().then(async({data:d})=>{session=d.session;await verifyAdmin();if(session)await loadCloud();});
+</script></body></html>
